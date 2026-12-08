@@ -22,6 +22,9 @@ export const tiers: Tier[] = [
   { events: 20_000_000, price: 240 },
   { events: 30_000_000, price: 300 },
   { events: 50_000_000, price: 450 },
+  { events: 100_000_000, price: 750 },
+  { events: 200_000_000, price: 1200 },
+  { events: 500_000_000, price: 2000 },
 ];
 
 export const freeTier = tiers[0];
@@ -45,9 +48,9 @@ export const planFeatures = [
 
 export const formatEvents = (n: number) => n.toLocaleString("en-US");
 export const formatPrice = (price: number) =>
-  price === 0 ? "Free" : `$${price}`;
+  price === 0 ? "Free" : `$${price.toLocaleString("en-US")}`;
 export const formatPricePerMonth = (price: number) =>
-  price === 0 ? "Free" : `$${price}/month`;
+  price === 0 ? "Free" : `$${price.toLocaleString("en-US")}/month`;
 
 export const pricingNotes = {
   /** One-line answer to "what does it cost?", shown under the pricing headings. */
