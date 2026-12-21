@@ -144,6 +144,18 @@
       "permanent": false
     },
     {
+      "source": "/mcp",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": ".*text/markdown.*"
+        }
+      ],
+      "destination": "/mcp.md",
+      "permanent": false
+    },
+    {
       "source": "/docs",
       "has": [
         {

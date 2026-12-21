@@ -1,0 +1,286 @@
+---
+import ContentLayout from "../layouts/ContentLayout.astro";
+import SignUpOrDashboard from "../components/SignUpOrDashboard.astro";
+import ApiAllowanceTable from "../components/pricing/ApiAllowanceTable.astro";
+import { Code } from "astro/components";
+import { Image } from "astro:assets";
+import chatImage from "../assets/mcp-claude-code.png";
+import { product } from "../data/product";
+import {
+  mcpPage,
+  mcpUrl,
+  openApiUrl,
+  clientSetup,
+  examplePrompts,
+  safeguards,
+  permissions,
+  tools,
+  restApi,
+  restEndpoints,
+  allowanceNotes,
+  assistantNote,
+  selfHostingNote,
+} from "../data/queryApi";
+import { softwareApplication, breadcrumbs } from "../lib/jsonld";
+
+const h2 =
+  "text-2xl font-bold tracking-tight text-gray-900 sm:text-3xl scroll-mt-24";
+const h3 = "mt-8 text-lg font-semibold text-gray-900";
+const p = "mt-4 text-base leading-7 text-gray-600";
+const list = "mt-4 space-y-2 text-base leading-7 text-gray-600 list-disc pl-5";
+const link = "text-primary hover:underline";
+const card =
+  "rounded-xl bg-gray-400/5 ring-1 ring-inset ring-gray-200 p-5 sm:p-6";
+const tab = "rounded-full border px-3 py-1 text-sm";
+const tabOn = "border-primary text-primary";
+const tabOff = "border-gray-200 text-gray-700 hover:border-gray-400";
+---
+
+<ContentLayout
+  title={`${mcpPage.title} - Aptabase`}
+  description={mcpPage.description}
+  markdown="/mcp.md"
+  schema={[
+    softwareApplication(),
+    breadcrumbs([
+      { name: "Home", url: "/" },
+      { name: mcpPage.title, url: mcpPage.path },
+    ]),
+  ]}
+>
+  <div class="mx-auto max-w-4xl px-6 lg:px-8" x-data="{ region: 'EU' }">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="text-base font-semibold leading-7 text-primary">
+        {mcpPage.title}
+      </p>
+      <h1
+        class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-5xl"
+      >
+        {mcpPage.headline}
+      </h1>
+      <p class="mt-6 text-lg leading-8 text-gray-600">
+        Connect Claude, ChatGPT, Cursor or another MCP client to Aptabase and
+        ask in plain words. Read-only, limited to the apps you choose, and
+        included in every plan.
+      </p>
+      <div class="mt-8 flex items-center justify-center gap-x-6">
+        <SignUpOrDashboard />
+        <a
+          href="#connect"
+          class="text-sm font-semibold leading-6 text-gray-700 hover:text-gray-900"
+        >
+          How to connect
+        </a>
+      </div>
+    </div>
+
+    <figure class="mt-14">
+      <div
+        class="-m-2 rounded-xl bg-gray-900/5 p-2 ring-1 ring-inset ring-gray-900/10"
+      >
+        <Image
+          src={chatImage}
+          alt="Claude Code answering a question about daily users of two pages, with a chart and a table built from Aptabase data"
+          width={1288}
+          class="w-full rounded-lg shadow-2xl ring-1 ring-gray-900/10"
+        />
+      </div>
+      <figcaption class="mt-4 text-center text-sm text-gray-500">
+        Claude Code answering from our own Aptabase app, through the MCP server.
+      </figcaption>
+    </figure>
+
+    <section id="ask" aria-labelledby="ask-heading" class="mt-20">
+      <h2 id="ask-heading" class={h2}>What you can ask</h2>
+      <p class={p}>
+        Anything the dashboard shows, in your own words. A few examples:
+      </p>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+        {
+          examplePrompts.map((prompt) => (
+            <li class="rounded-lg border border-gray-200 px-4 py-3 text-sm text-gray-700">
+              “{prompt}”
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section id="control" aria-labelledby="control-heading" class="mt-20">
+      <h2 id="control-heading" class={h2}>You decide what it can read</h2>
+      <dl class="mt-8 grid gap-6 sm:grid-cols-2">
+        {
+          safeguards.map((item) => (
+            <div class={card}>
+              <dt class="font-semibold text-gray-900">{item.title}</dt>
+              <dd class="mt-2 text-sm leading-6 text-gray-600">
+                {item.description}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+
+      <h3 class={h3}>The two permissions</h3>
+      <div class="mt-3 overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-left text-xs uppercase tracking-wide text-gray-500">
+              <th scope="col" class="py-1.5 pr-4 font-medium">Permission</th>
+              <th scope="col" class="py-1.5 pr-4 font-medium">What it covers</th
+              >
+              <th scope="col" class="py-1.5 font-medium">Tools</th>
+            </tr>
+          </thead>
+          <tbody
+            class="divide-y divide-gray-900/5 border-t border-gray-900/5 align-top"
+          >
+            {
+              permissions.map((permission) => (
+                <tr>
+                  <td class="py-2 pr-4 font-medium text-gray-900">
+                    {permission.title}
+                    <code class="block text-xs font-normal text-gray-500">
+                      {permission.scope}
+                    </code>
+                  </td>
+                  <td class="py-2 pr-4 text-gray-600">
+                    {permission.description}
+                  </td>
+                  <td class="py-2 text-gray-600">
+                    {tools
+                      .filter((t) => t.scope === permission.scope)
+                      .map((t) => (
+                        <code class="block text-xs">{t.name}</code>
+                      ))}
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class={p}>{assistantNote}</p>
+    </section>
+
+    <section id="connect" aria-labelledby="connect-heading" class="mt-20">
+      <h2 id="connect-heading" class={h2}>Connect in a minute</h2>
+      <p class={p}>
+        Use the server of the region your account is in. The assistant opens
+        your browser, you sign in to Aptabase, tick the permissions and the
+        apps, and that's it.
+      </p>
+      <div class="mt-6 flex gap-2" role="group" aria-label="Region">
+        {
+          product.regions.map((r) => (
+            <button
+              type="button"
+              class={tab}
+              x-bind:class={`region === '${r.id}' ? '${tabOn}' : '${tabOff}'`}
+              x-bind:aria-pressed={`region === '${r.id}'`}
+              x-on:click={`region = '${r.id}'`}
+            >
+              {r.name}
+            </button>
+          ))
+        }
+      </div>
+      {
+        product.regions.map((r) => (
+          <div x-show={`region === '${r.id}'`} x-cloak={r.id !== "EU"}>
+            <p class="mt-6 text-xs uppercase tracking-wide text-gray-500">
+              MCP server URL
+            </p>
+            <div class="prose mt-2 max-w-none">
+              <Code code={mcpUrl(r.dashboard)} lang="text" theme="dark-plus" />
+            </div>
+            <dl class="mt-6 space-y-5">
+              {clientSetup(mcpUrl(r.dashboard)).map((client) => (
+                <div>
+                  <dt class="font-semibold text-gray-900">{client.name}</dt>
+                  <dd class="mt-1 text-base leading-7 text-gray-600">
+                    {client.text}
+                    {client.code && (
+                      <div class="prose mt-2 max-w-none">
+                        <Code
+                          code={client.code}
+                          lang="bash"
+                          theme="dark-plus"
+                        />
+                      </div>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))
+      }
+      <p class={p}>
+        The same steps, with your server's URL filled in, are in the dashboard
+        under <em>API access</em> in your account menu.
+      </p>
+    </section>
+
+    <section id="api" aria-labelledby="api-heading" class="mt-20">
+      <h2 id="api-heading" class={h2}>REST API</h2>
+      <p class={p}>
+        {restApi.summary} It is the same data and the same permissions as the MCP
+        server, for code instead of assistants.
+      </p>
+      <ul class={list}>
+        {restApi.steps.map((step) => <li>{step}</li>)}
+      </ul>
+      {
+        product.regions.map((r) => (
+          <div x-show={`region === '${r.id}'`} x-cloak={r.id !== "EU"}>
+            <div class="prose mt-6 max-w-none">
+              <Code
+                code={restApi.tokenRequest(r.dashboard)}
+                lang="bash"
+                theme="dark-plus"
+              />
+              <Code
+                code={restApi.apiRequest(r.dashboard)}
+                lang="bash"
+                theme="dark-plus"
+              />
+            </div>
+            <p class={p}>
+              Reference (OpenAPI):
+              <a href={openApiUrl(r.dashboard)} class={link}>
+                {openApiUrl(r.dashboard).replace("https://", "")}
+              </a>
+            </p>
+          </div>
+        ))
+      }
+      <h3 class={h3}>Endpoints</h3>
+      <ul class="mt-3 space-y-1 text-sm text-gray-600">
+        {
+          restEndpoints.map((endpoint) => (
+            <li>
+              <code>GET {endpoint}</code>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section id="limits" aria-labelledby="limits-heading" class="mt-20">
+      <h2 id="limits-heading" class={h2}>Included in every plan</h2>
+      <p class={p}>
+        The MCP server and the REST API are part of every plan, the free one
+        included. What changes with the plan is how much you can ask.
+      </p>
+      <ApiAllowanceTable class="mt-6" />
+      <ul class={list}>
+        {allowanceNotes.map((note) => <li>{note}</li>)}
+      </ul>
+      <p class={p}>{selfHostingNote}</p>
+      <p class={p}>
+        <a href="/pricing" class={link}>See all plans →</a>
+      </p>
+    </section>
+  </div>
+</ContentLayout>

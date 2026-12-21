@@ -24,6 +24,24 @@ import {
   type Snippet,
 } from "../data/sdks";
 import { faqs, faqsByCategory, type Faq } from "../data/faq";
+import {
+  mcpPage,
+  mcpUrl,
+  openApiUrl,
+  apiTiers,
+  formatRequests,
+  formatWindow,
+  permissions,
+  tools,
+  clientSetup,
+  examplePrompts,
+  safeguards,
+  restApi,
+  restEndpoints,
+  allowanceNotes,
+  assistantNote,
+  selfHostingNote,
+} from "../data/queryApi";
 
 const abs = (path: string) => new URL(path, product.url).toString();
 const bullets = (items: readonly string[]) =>
@@ -164,9 +182,70 @@ export const pricingMarkdown = () =>
     planFeaturesMd(),
     "## Overage",
     pricingNotes.overage,
+    "## MCP server and REST API allowance",
+    apiAllowanceTableMd(),
+    `Details: ${abs("/mcp")}`,
     "## Pricing FAQ",
     faqMd(faqsByCategory("pricing")),
     `Sign up: ${product.regions.map((r) => `[${r.name}](${r.register})`).join(" · ")}`,
+  );
+
+export const apiAllowanceTableMd = () =>
+  [
+    "| Plan (events/month) | Requests per month | Longest period per query | Credentials per app |",
+    "| --- | --- | --- | --- |",
+    ...apiTiers.map(
+      (t) =>
+        `| ${t.plan} | ${formatRequests(t.monthlyRequests)} | ${formatWindow(t.maxWindowDays)} | ${t.credentialsPerApp} |`,
+    ),
+  ].join("\n");
+
+/** Markdown twin of /mcp. */
+export const mcpMarkdown = () =>
+  join(
+    `# ${product.name} ${mcpPage.title}`,
+    mcpPage.description,
+    "## MCP server URL",
+    bullets(product.regions.map((r) => `${r.name}: ${mcpUrl(r.dashboard)}`)),
+    "Use the server of the region your account is in. The assistant opens your browser, you sign in to Aptabase, tick the permissions and the apps.",
+    "## Connect",
+    bullets(
+      clientSetup("MCP_SERVER_URL").map(
+        (c) => `**${c.name}**: ${c.text}${c.code ? ` \`${c.code}\`` : ""}`,
+      ),
+    ),
+    "## What you can ask",
+    bullets(examplePrompts),
+    "## You decide what it can read",
+    safeguards.map((s) => `- **${s.title}** — ${s.description}`).join("\n"),
+    assistantNote,
+    "## Permissions and tools",
+    permissions
+      .map(
+        (p) =>
+          `- **${p.title}** (\`${p.scope}\`) — ${p.description} Tools: ${tools
+            .filter((t) => t.scope === p.scope)
+            .map((t) => `\`${t.name}\``)
+            .join(", ")}`,
+      )
+      .join("\n"),
+    "### Tools",
+    tools.map((t) => `- \`${t.name}\`: ${t.description}`).join("\n"),
+    "## REST API",
+    restApi.summary,
+    bullets(restApi.steps),
+    "```bash\n" +
+      restApi.tokenRequest(product.regions[0].dashboard) +
+      "\n\n" +
+      restApi.apiRequest(product.regions[0].dashboard) +
+      "\n```",
+    bullets(restEndpoints.map((e) => `\`GET ${e}\``)),
+    `OpenAPI reference: ${product.regions.map((r) => openApiUrl(r.dashboard)).join(" or ")}`,
+    "## Allowance by plan",
+    "The MCP server and the REST API are included in every plan, the free one included.",
+    apiAllowanceTableMd(),
+    bullets(allowanceNotes),
+    selfHostingNote,
   );
 
 export const aboutMarkdown = () =>
@@ -217,7 +296,8 @@ export const docsMarkdown = () =>
     `${pricingSummary()} ${pricingNotes.overage} Details: ${abs("/pricing")}`,
     "## Tools",
     bullets([
-      `[MCP server](${product.links.mcp}): lets AI agents (Cursor, Claude Desktop, …) query your Aptabase analytics. Aptabase has no public query API; the MCP server wraps the dashboard endpoints.`,
+      `[MCP server](${abs("/mcp")}): lets AI assistants (Claude, ChatGPT, Cursor and other MCP clients) answer questions about your analytics. Read-only, limited to the apps and permissions you choose. Markdown: ${abs("/mcp.md")}`,
+      `[REST API](${abs("/mcp#api")}): the same data for scripts and custom dashboards, with OAuth client credentials. OpenAPI reference: ${product.regions.map((r) => openApiUrl(r.dashboard)).join(" or ")}`,
       "CSV export from the dashboard.",
     ]),
     "## Help",
@@ -269,6 +349,7 @@ export const llmsTxt = () =>
       `[Documentation](${abs("/docs")}): Getting started, SDKs, data collected`,
       `[About](${abs("/about")}): What Aptabase is, who it's for, how the privacy model works`,
       `[Integrations](${abs("/integrations")}): Landing pages per framework, each with a quickstart`,
+      `[MCP server and REST API](${abs("/mcp")}): ${mcpPage.description}`,
       `[SDK reference (llms-full.txt)](${abs("/llms-full.txt")}): Install, initialization and tracking code for every SDK`,
     ]),
     "## Pricing (USD, monthly)",
@@ -283,7 +364,7 @@ export const llmsTxt = () =>
       `[Build Modes](${abs("/docs/build-modes")}): Debug vs Release mode behavior`,
       `[Apple App Privacy](${abs("/docs/apple-app-privacy")}): How to fill out Apple's App Store Privacy Declaration`,
       `[Build your own SDK](${product.links.buildYourOwnSdk}): How to write an SDK for a new platform`,
-      `[MCP server](${product.links.mcp}): Query your Aptabase analytics from AI agents`,
+      `[MCP server and REST API](${abs("/mcp")}): ${mcpPage.description} (Markdown: ${abs("/mcp.md")})`,
     ]),
     `## SDKs (${sdks.length} platforms)`,
     sdkListMd(),
@@ -341,7 +422,7 @@ export const llmsFullTxt = () =>
       `[Documentation](${abs("/docs")}): Getting started, SDK catalogue, data collected (Markdown: ${abs("/docs.md")})`,
       `[Pricing](${abs("/pricing")}): ${pricingSummary()} (Markdown: ${abs("/pricing.md")})`,
       `[About](${abs("/about")}): What Aptabase is and who it's for (Markdown: ${abs("/about.md")})`,
-      `[MCP server](${product.links.mcp}): Query your Aptabase analytics from AI agents`,
+      `[MCP server and REST API](${abs("/mcp")}): ${mcpPage.description} (Markdown: ${abs("/mcp.md")})`,
       `[Privacy Policy](${abs("/legal/privacy")}) · [Terms of Service](${abs("/legal/terms")})`,
     ]),
   );

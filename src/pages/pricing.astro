@@ -2,6 +2,7 @@
 import ContentLayout from "../layouts/ContentLayout.astro";
 import PricingTable from "../components/pricing/PricingTable.astro";
 import PlanFeatures from "../components/pricing/PlanFeatures.astro";
+import ApiAllowanceTable from "../components/pricing/ApiAllowanceTable.astro";
 import FAQ from "../components/FAQ.astro";
 import {
   freeTier,
@@ -84,6 +85,21 @@ const cardStyle =
     <p class="mx-auto mt-8 max-w-2xl text-center text-sm text-gray-600">
       {pricingNotes.overage}
     </p>
+
+    <section aria-labelledby="api-allowance-heading" class="mx-auto mt-16 max-w-4xl">
+      <h2
+        id="api-allowance-heading"
+        class="text-xl font-bold tracking-tight text-gray-900"
+      >
+        MCP server and REST API
+      </h2>
+      <p class="mt-2 text-sm text-gray-600">
+        Included in every plan. Requests are counted per month, across all the
+        apps you own.
+        <a href="/mcp" class="text-primary hover:underline">How it works →</a>
+      </p>
+      <ApiAllowanceTable class="mt-4" />
+    </section>
   </div>
 
   <div class="mt-24">

@@ -1,0 +1,61 @@
+---
+import FeatureItem from "./FeatureItem.astro";
+import { Image } from "astro:assets";
+import chatImage from "../../assets/mcp-claude-code.png";
+import { mcpPage, examplePrompts } from "../../data/queryApi";
+---
+
+<div class="overflow-hidden bg-white py-24 sm:py-32">
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <div
+      class="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 sm:gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-2 lg:items-center"
+    >
+      <a href={mcpPage.path} class="order-2 lg:order-1">
+        <Image
+          src={chatImage}
+          alt="Claude Code answering a question about daily users with a chart and a table built from Aptabase data"
+          width={1288}
+          class="rounded-xl shadow-xl ring-1 ring-gray-400/10"
+        />
+      </a>
+      <div class="order-1 lg:order-2 lg:pl-8">
+        <div class="lg:max-w-lg">
+          <p class="text-base font-semibold leading-7 text-primary">
+            {mcpPage.title}
+          </p>
+          <h2
+            class="mt-2 text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl"
+          >
+            Ask your AI assistant
+          </h2>
+          <p class="mt-6 text-lg leading-8 text-gray-600">
+            Connect Claude, ChatGPT or any Agent to Aptabase and ask things like
+            “{examplePrompts[1]}”
+          </p>
+          <dl
+            class="mt-10 max-w-xl space-y-8 text-base leading-7 text-gray-600 lg:max-w-none"
+          >
+            <FeatureItem
+              color="text-blue-500"
+              title="Read-only, and only the apps you choose"
+              description="You sign in to Aptabase and pick the apps. Reading individual sessions is a separate permission you can leave off. Revoke a connection at any time."
+            />
+            <FeatureItem
+              color="text-blue-500"
+              title="A REST API for your own dashboards"
+              description="The same data for scripts and services, with credentials that belong to one app."
+            />
+          </dl>
+          <p class="mt-10">
+            <a
+              href={mcpPage.path}
+              class="text-sm font-semibold leading-6 text-primary hover:underline"
+            >
+              How it works →
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

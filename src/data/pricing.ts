@@ -39,6 +39,8 @@ export const planFeatures = [
   "Live View Dashboard",
   "Session Timeline",
   "Export to CSV",
+  "MCP server for AI assistants",
+  "Read-only REST API",
   "SDKs for popular platforms",
   "100% Data Ownership",
 ];
