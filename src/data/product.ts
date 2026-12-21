@@ -93,6 +93,16 @@ export const product = {
         "It's your data. We don't sell it or use it, and you can export it at any time.",
     },
     {
+      title: "MCP server for AI assistants",
+      description:
+        "Connect Claude, ChatGPT, Cursor or another MCP client and ask about your analytics. Read-only, limited to the apps you choose, with a separate permission for individual sessions.",
+    },
+    {
+      title: "Read-only REST API",
+      description:
+        "Read the same data from scripts and custom dashboards, with OAuth client credentials that belong to one app.",
+    },
+    {
       title: "100% open source",
       description:
         "The server (AGPL-3.0) and every SDK (MIT) are open source. Inspect the code and contribute.",
@@ -156,7 +166,7 @@ export const product = {
     githubOrg: "https://github.com/aptabase",
     buildYourOwnSdk:
       "https://github.com/aptabase/aptabase/wiki/How-to-build-your-own-SDK",
-    mcp: "https://github.com/aptabase/aptabase-mcp",
+    mcp: "https://aptabase.com/mcp",
     discord: "https://discord.gg/d9d97unCUk",
     twitter: "https://twitter.com/aptabase",
     email: "hi@aptabase.com",

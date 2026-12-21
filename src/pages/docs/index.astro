@@ -310,16 +310,14 @@ const link = "text-primary hover:underline";
       <h2 id="tools-heading" class={h2}>Tools</h2>
       <ul class={list}>
         <li>
-          <a
-            href={product.links.mcp}
-            target="_blank"
-            rel="noopener noreferrer"
-            class={link}
-          >
-            MCP server
-          </a> — lets AI agents (Cursor, Claude Desktop and others) query your Aptabase
-          analytics. Aptabase has no public query API; the MCP server wraps the dashboard
-          endpoints.
+          <a href="/mcp" class={link}>MCP server</a> — lets AI assistants (Claude,
+          ChatGPT, Cursor and other MCP clients) answer questions about your analytics.
+          Read-only, limited to the apps and permissions you choose.
+        </li>
+        <li>
+          <a href="/mcp#api" class={link}>REST API</a> — the same data for scripts
+          and custom dashboards, with OAuth client credentials. OpenAPI reference
+          at <code>/api/v1/openapi.json</code> on your region's dashboard.
         </li>
         <li>CSV export — export your data at any time from the dashboard.</li>
       </ul>

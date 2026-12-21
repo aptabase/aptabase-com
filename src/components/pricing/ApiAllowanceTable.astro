@@ -1,0 +1,50 @@
+---
+/** What each plan gives the MCP server and the REST API. Rendered on /mcp and /pricing. */
+import { apiTiers, formatRequests, formatWindow } from "../../data/queryApi";
+
+interface Props {
+  class?: string;
+}
+
+const { class: className = "" } = Astro.props;
+---
+
+<div class={`overflow-x-auto ${className}`}>
+  <table class="w-full text-sm">
+    <caption class="sr-only">
+      MCP and REST API allowance by plan
+    </caption>
+    <thead>
+      <tr class="text-left text-xs uppercase tracking-wide text-gray-500">
+        <th scope="col" class="py-1.5 pr-4 font-medium">Plan (events/month)</th>
+        <th scope="col" class="py-1.5 pr-4 font-medium text-right">
+          Requests per month
+        </th>
+        <th scope="col" class="py-1.5 pr-4 font-medium text-right">
+          Longest period per query
+        </th>
+        <th scope="col" class="py-1.5 font-medium text-right">
+          Credentials per app
+        </th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-gray-900/5 border-t border-gray-900/5">
+      {
+        apiTiers.map((tier) => (
+          <tr>
+            <td class="py-1.5 pr-4 text-gray-600">{tier.plan}</td>
+            <td class="py-1.5 pr-4 text-right tabular-nums font-medium text-gray-900">
+              {formatRequests(tier.monthlyRequests)}
+            </td>
+            <td class="py-1.5 pr-4 text-right tabular-nums text-gray-600">
+              {formatWindow(tier.maxWindowDays)}
+            </td>
+            <td class="py-1.5 text-right tabular-nums text-gray-600">
+              {tier.credentialsPerApp}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

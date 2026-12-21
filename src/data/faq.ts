@@ -38,6 +38,14 @@ export const faqs: Faq[] = [
     ],
   },
   {
+    category: "privacy",
+    question: "What can an AI assistant see when I connect it?",
+    answers: [
+      "Only what you allow. When an assistant connects through the MCP server you sign in to Aptabase, choose the apps it may read, and tick one or both permissions: aggregated statistics, and individual sessions and events. Access is read-only, and you can revoke a connection at any time under API access in your account menu.",
+      "Aptabase does not run an AI model. The assistant you connect receives the results of the queries it makes, and since Aptabase stores no device identifiers, IP addresses, names or emails, none of that can reach it.",
+    ],
+  },
+  {
     category: "pricing",
     question: "Why is Aptabase not free like Firebase and Google Analytics?",
     answers: [

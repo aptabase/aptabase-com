@@ -6,11 +6,13 @@ import IconRss from "@tabler/icons/outline/rss.svg?raw";
 import IconCoin from "@tabler/icons/outline/coin.svg?raw";
 import IconSwitch from "@tabler/icons/outline/switch-3.svg?raw";
 import IconHome from "@tabler/icons/outline/home.svg?raw";
+import IconSparkles from "@tabler/icons/outline/sparkles.svg?raw";
 
 const isHome = Astro.url.pathname.replace(/\/+$/, "") === "";
 const navItems = [
   // "Home" appears everywhere except on the homepage itself.
   ...(isHome ? [] : [{ name: "Home", href: "/", icon: IconHome }]),
+  { name: "MCP & API", href: "/mcp", icon: IconSparkles },
   { name: "Blog", href: "/blog", icon: IconRss },
   { name: "Pricing", href: "/pricing", icon: IconCoin },
   { name: "Integrations", href: "/integrations", icon: IconSwitch },
