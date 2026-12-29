@@ -1,5 +1,6 @@
 ---
 import { sdkPages, sdkHref } from "../data/sdks";
+import { sdkIcon } from "../data/sdkIcons";
 ---
 
 <div class="mt-20 mx-auto">
@@ -10,17 +11,20 @@ import { sdkPages, sdkHref } from "../data/sdks";
     class="grid grid-cols-3 md:grid-cols-6 mx-4 md:mx-20 lg:mx-0 lg:flex lg:flex-wrap lg:justify-center items-start mt-8 gap-x-6 gap-y-8"
   >
     {
-      sdkPages.map((sdk) => (
-        <a
-          href={sdkHref(sdk)}
-          class="group flex w-full flex-col items-center gap-2 lg:w-28"
-        >
-          <img class="h-14 w-14" src={sdk.page.image} alt="" />
-          <span class="text-center text-xs leading-tight text-gray-600 group-hover:text-gray-900">
-            {sdk.name}
-          </span>
-        </a>
-      ))
+      sdkPages.map((sdk) => {
+        const Icon = sdkIcon(sdk);
+        return (
+          <a
+            href={sdkHref(sdk)}
+            class="group flex w-full flex-col items-center gap-2 lg:w-28"
+          >
+            <Icon class="h-14 w-14" aria-hidden="true" />
+            <span class="text-center text-xs leading-tight text-gray-600 group-hover:text-gray-900">
+              {sdk.name}
+            </span>
+          </a>
+        );
+      })
     }
   </div>
 </div>

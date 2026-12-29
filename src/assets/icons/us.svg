@@ -4,9 +4,9 @@
   height="512"
   viewBox="0 0 512 512"
 >
-  <mask id="a">
+  <mask id="us-a">
     <circle cx="256" cy="256" r="256" fill="#fff"></circle>
-  </mask><g mask="url(#a)">
+  </mask><g mask="url(#us-a)">
     <path
       fill="#eee"
       d="M256 0h256v64l-32 32 32 32v64l-32 32 32 32v64l-32 32 32 32v64l-256 32L0 448v-64l32-32-32-32v-64z"

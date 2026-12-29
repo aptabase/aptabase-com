@@ -4,6 +4,7 @@ import heroImage from "../assets/hero.png";
 import { Code } from "astro/components";
 import SignUpOrDashboard from "./SignUpOrDashboard.astro";
 import type { Sdk, SdkPage } from "../data/sdks";
+import { sdkIcon } from "../data/sdkIcons";
 
 interface Props {
   sdk: Sdk & { page: SdkPage };
@@ -11,6 +12,7 @@ interface Props {
 
 const { sdk } = Astro.props;
 const { page } = sdk;
+const Icon = sdkIcon(sdk);
 ---
 
 <div class="relative isolate overflow-hidden">
@@ -19,10 +21,10 @@ const { page } = sdk;
   >
     <div class="mx-auto max-w-2xl lg:mx-0 lg:max-w-xl lg:flex-shrink-0">
       <div class="text-center sm:text-left">
-        <img
-          src={page.image}
-          alt={sdk.name}
-          class="pl-2 h-12 mx-auto sm:mx-0"
+        <Icon
+          role="img"
+          aria-label={sdk.name}
+          class="pl-2 h-12 w-auto mx-auto sm:mx-0"
         />
         <h1
           class="mt-2 text-4xl font-title font-bold tracking-tight sm:text-6xl"
