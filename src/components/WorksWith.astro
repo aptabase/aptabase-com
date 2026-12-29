@@ -1,5 +1,6 @@
 ---
 import { sdkPages, sdkHref } from "../data/sdks";
+import { inlineIcon } from "../lib/icons";
 ---
 
 <div class="mt-20 mx-auto">
@@ -15,7 +16,7 @@ import { sdkPages, sdkHref } from "../data/sdks";
           href={sdkHref(sdk)}
           class="group flex w-full flex-col items-center gap-2 lg:w-28"
         >
-          <img class="h-14 w-14" src={sdk.page.image} alt="" />
+          <img class="h-14 w-14" src={inlineIcon(sdk.page.image)} alt="" />
           <span class="text-center text-xs leading-tight text-gray-600 group-hover:text-gray-900">
             {sdk.name}
           </span>
