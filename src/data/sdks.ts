@@ -37,7 +37,6 @@ export interface SdkPage {
   title: string;
   /** Link text for the SDK in the hero. */
   sdkName: string;
-  image: string;
   textColor: string;
   example: string;
   exampleLang: string;
@@ -167,7 +166,6 @@ Aptabase.shared.trackEvent("screen_view", with: ["name": "Settings"])`,
       slug: "swift",
       title: "Swift Apps",
       sdkName: "Swift SDK for Aptabase",
-      image: "/tools/apple.svg",
       textColor: "text-[#F05138]",
       exampleLang: "swift",
       example: `Aptabase.shared.trackEvent("play_music", with: [
@@ -225,7 +223,6 @@ Aptabase.instance.trackEvent("screen_view", mapOf("name" to "Settings"))`,
       slug: "android",
       title: "Android Apps",
       sdkName: "Kotlin SDK for Aptabase",
-      image: "/tools/android.svg",
       textColor: "text-[#3DDB85]",
       exampleLang: "kotlin",
       example: `Aptabase.instance.trackEvent("play_music", mapOf<String, Any>(
@@ -280,7 +277,6 @@ Aptabase.instance.trackEvent("screen_view", {"name": "Settings"});`,
       slug: "flutter",
       title: "Flutter Apps",
       sdkName: "Flutter SDK for Aptabase",
-      image: "/tools/flutter.svg",
       textColor: "text-[#42A5F5]",
       exampleLang: "dart",
       example: `Aptabase.instance.trackEvent("play_music", {
@@ -341,7 +337,6 @@ export function SaveButton() {
       slug: "react-native",
       title: "React Native Apps",
       sdkName: "React Native SDK for Aptabase",
-      image: "/tools/react-native.svg",
       textColor: "text-[#61DAFB]",
       exampleLang: "typescript",
       example: `trackEvent("play_music", {
@@ -380,7 +375,6 @@ export function SaveButton() {
       slug: "nativescript",
       title: "NativeScript Apps",
       sdkName: "NativeScript SDK for Aptabase",
-      image: "/tools/nativescript.svg",
       textColor: "text-[#65ADF1]",
       exampleLang: "typescript",
       example: `Aptabase.track("play_music", {
@@ -432,7 +426,6 @@ trackEvent("screen_view", { name: "Settings" });`,
       slug: "electron",
       title: "Electron Apps",
       sdkName: "Electron SDK for Aptabase",
-      image: "/tools/electron.svg",
       textColor: "text-[#2DD0ED]",
       exampleLang: "typescript",
       example: `trackEvent("play_music", {
@@ -491,7 +484,6 @@ trackEvent("screen_view", { name: "Settings" });`,
       slug: "tauri",
       title: "Tauri Apps",
       sdkName: "tauri-plugin-aptabase",
-      image: "/tools/tauri.svg",
       textColor: "text-[#FFC131]",
       exampleLang: "typescript",
       example: `trackEvent("play_music", {
@@ -559,7 +551,6 @@ trackEvent("screen_view", { name: "Settings" });`,
       slug: "maui",
       title: ".NET MAUI Apps",
       sdkName: ".NET MAUI SDK for Aptabase",
-      image: "/tools/dotnet.svg",
       textColor: "text-[#512BD4]",
       exampleLang: "csharp",
       example: `_aptabase.TrackEvent("play_music", new() {
@@ -608,7 +599,6 @@ trackEvent("screen_view", { name: "Settings" });`,
       slug: "webapps",
       title: "Web Apps",
       sdkName: "JavaScript SDK for Aptabase",
-      image: "/tools/javascript.svg",
       textColor: "text-[#F7DF1E]",
       exampleLang: "typescript",
       example: `trackEvent("settings_changed", {
@@ -690,7 +680,6 @@ export function TestEventButton() {
       slug: "nextjs",
       title: "Next.js Apps",
       sdkName: "Next.js SDK for Aptabase",
-      image: "/tools/nextjs.svg",
       textColor: "text-[#2563EB]",
       exampleLang: "typescript",
       example: `trackEvent("settings_changed", {
@@ -753,7 +742,6 @@ export class MyComponent {
       slug: "angular",
       title: "Angular Apps",
       sdkName: "Angular SDK for Aptabase",
-      image: "/tools/angular.svg",
       textColor: "text-[#2563EB]",
       exampleLang: "typescript",
       example: `this._analyticsService.trackEvent("settings_changed", { theme: "dark" });`,
@@ -795,7 +783,6 @@ trackEvent("popup_opened", { page: "settings" });`,
       slug: "browser-extensions",
       title: "Browser Extensions",
       sdkName: "Browser Extension SDK for Aptabase",
-      image: "/tools/chrome.svg",
       textColor: "text-[#34a853]",
       exampleLang: "typescript",
       example: `trackEvent("settings_changed", {
@@ -847,7 +834,6 @@ Aptabase.TrackEvent("screen_view", new Dictionary<string, object>
       slug: "unity",
       title: "Unity Games",
       sdkName: "Unity SDK for Aptabase",
-      image: "/tools/unity.svg",
       textColor: "text-[#2563EB]",
       exampleLang: "csharp",
       example: `Aptabase.TrackEvent("game_started", new Dictionary<string, object>
@@ -898,7 +884,6 @@ FAnalytics::Get().GetDefaultConfiguredProvider()->RecordEvent(TEXT("screen_view"
       slug: "unreal",
       title: "Unreal Games",
       sdkName: "Unreal Plugin for Aptabase",
-      image: "/tools/unreal.svg",
       textColor: "text-[#2563EB]",
       exampleLang: "cpp",
       example: `FAnalytics::Get().
@@ -937,7 +922,6 @@ FAnalytics::Get().GetDefaultConfiguredProvider()->RecordEvent(TEXT("screen_view"
       slug: "godot",
       title: "Godot Games",
       sdkName: "Godot SDK for Aptabase",
-      image: "/tools/godot.svg",
       textColor: "text-[#478CBF]",
       exampleLang: "gdscript",
       example: `Aptabase.track("level_completed", {
@@ -1003,7 +987,6 @@ finally:
       slug: "python",
       title: "Python Apps",
       sdkName: "Python SDK for Aptabase",
-      image: "/tools/python.svg",
       textColor: "text-[#3772FF]",
       exampleLang: "python",
       example: `await client.track("user_action", {
@@ -1065,7 +1048,6 @@ int main() {
       slug: "cpp",
       title: "C++ Apps",
       sdkName: "C++ SDK for Aptabase",
-      image: "/tools/cpp.svg",
       textColor: "text-[#00599C]",
       exampleLang: "cpp",
       example: `aptabase.RecordEvent("play_music", {

@@ -65,16 +65,7 @@
       ]
     },
     {
-      "source": "/(eu|us|favicon)\\.svg",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=604800"
-        }
-      ]
-    },
-    {
-      "source": "/favicon(.*)\\.(png|ico)",
+      "source": "/favicon(.*)\\.(svg|png|ico)",
       "headers": [
         {
           "key": "Cache-Control",

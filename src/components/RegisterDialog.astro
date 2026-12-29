@@ -1,5 +1,6 @@
 ---
-import { inlineIcon } from "../lib/icons";
+import FlagEU from "../assets/icons/eu.svg";
+import FlagUS from "../assets/icons/us.svg";
 ---
 
 <dialog
@@ -32,7 +33,7 @@ import { inlineIcon } from "../lib/icons";
       href="https://eu.aptabase.com/auth/register"
       class="plausible-event-name=Register-EU flex flex-col items-center rounded-xl ring-1 ring-gray-200 py-4 px-6 transition hover:bg-blue-50 hover:ring-blue-300"
     >
-      <img class="h-12 mb-2" src={inlineIcon("/eu.svg")} alt="" />
+      <FlagEU class="h-12 w-auto mb-2" aria-hidden="true" />
       <span class="text-sm font-medium text-gray-900">European Union</span>
       <span class="text-xs text-gray-600">Germany</span>
     </a>
@@ -40,7 +41,7 @@ import { inlineIcon } from "../lib/icons";
       href="https://us.aptabase.com/auth/register"
       class="plausible-event-name=Register-US flex flex-col items-center rounded-xl ring-1 ring-gray-200 py-4 px-6 transition hover:bg-red-50 hover:ring-red-300"
     >
-      <img class="h-12 mb-2" src={inlineIcon("/us.svg")} alt="" />
+      <FlagUS class="h-12 w-auto mb-2" aria-hidden="true" />
       <span class="text-sm font-medium text-gray-900">United States</span>
       <span class="text-xs text-gray-600">Virginia</span>
     </a>
